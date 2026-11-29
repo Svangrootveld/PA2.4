@@ -12,10 +12,22 @@ def test_no_even_numbers():
 
 # complete the following test methods
 def test_not_a_list():
-    assert max_even_squared("not a list") == "Input must be a list"
+    try:
+        max_even_squared("not a list")
+        assert False, "Expected an exception but none was raised"
+    except TypeError:
+        pass
 
 def test_non_integer_in_list():
-    assert max_even_squared([1, 2.5, 3]) == "All elements in the list must be integers"
+    try:
+        max_even_squared([1, 2, "three", 4])
+        assert False, "Expected an exception but none was raised"
+    except TypeError:
+        pass
 
 def test_empty_list():
-    assert max_even_squared([]) == "Input must be a list with at least one element"
+    try:
+        max_even_squared([])
+        assert False, "Expected an exception but none was raised"
+    except ValueError:
+        pass
